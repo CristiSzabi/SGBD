@@ -1,11 +1,11 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Drawing; // Adaugat pentru Size si Point
+using System.Drawing; 
 using System.Windows.Forms;
 using System.Configuration;
 
-namespace SGBD // Acelasi nume ca proiectul tau
+namespace SGBD 
 {
     public partial class Form1 : Form
     {
@@ -14,12 +14,10 @@ namespace SGBD // Acelasi nume ca proiectul tau
         DataSet ds;
         BindingSource bsParent, bsChild;
 
-        // Declararea controalelor vizuale
         Button btnConnect;
         DataGridView dgvParent;
         DataGridView dgvChild;
 
-        // Atentie: Aici folosim un fallback in caz ca cheile lipsesc
         string parentTable = ConfigurationManager.AppSettings["ParentTableName"] ?? "Clienti";
         string childTable = ConfigurationManager.AppSettings["ChildTableName"] ?? "Comenzi";
         string parentPK = ConfigurationManager.AppSettings["ParentPK"] ?? "IdC";
@@ -29,15 +27,14 @@ namespace SGBD // Acelasi nume ca proiectul tau
         public Form1()
         {
             InitializeComponent();
-            ConfigurareInterfata(); // Construim butoanele si tabelele la pornire
+            InterfaceConfiguration(); 
         }
 
-        private void ConfigurareInterfata()
+        private void InterfaceConfiguration()
         {
             this.Size = new Size(800, 600);
-            this.Text = "Laborator SGBD - Cristian";
+            this.Text = "L1 SGBD";
 
-            // Butonul de conectare
             btnConnect = new Button();
             btnConnect.Text = "Incarca Datele";
             btnConnect.Location = new Point(20, 20);
@@ -45,13 +42,11 @@ namespace SGBD // Acelasi nume ca proiectul tau
             btnConnect.Click += new EventHandler(btnConnect_Click);
             this.Controls.Add(btnConnect);
 
-            // Tabelul pentru parinte
             dgvParent = new DataGridView();
             dgvParent.Location = new Point(20, 60);
             dgvParent.Size = new Size(740, 200);
             this.Controls.Add(dgvParent);
 
-            // Tabelul pentru copil
             dgvChild = new DataGridView();
             dgvChild.Location = new Point(20, 280);
             dgvChild.Size = new Size(740, 250);
@@ -94,7 +89,7 @@ namespace SGBD // Acelasi nume ca proiectul tau
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Eroare la conectare: " + ex.Message);
+                MessageBox.Show("Connection error: " + ex.Message);
             }
         }
     }
